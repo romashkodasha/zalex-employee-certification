@@ -1,8 +1,11 @@
-export type CertificateStatus =
-  | 'New'
-  | 'Pending'
-  | 'Under Review'
-  | 'Done';
+export const certificateStatuses = [
+  'New',
+  'Pending',
+  'Under Review',
+  'Done',
+] as const;
+
+export type CertificateStatus = typeof certificateStatuses[number];
 
 export interface CertificateRequest {
   reference_no: number;

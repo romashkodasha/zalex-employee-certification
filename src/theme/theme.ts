@@ -13,7 +13,7 @@ export const theme = createTheme({
     },
     text: {
       primary: "#172B4D",
-      secondary: "#69788C",
+      secondary: "#596A80",
     },
   },
   typography: {

@@ -1,7 +1,7 @@
 import { Button, MenuItem, TextField } from '@mui/material';
 
-import type { CertificateStatus } from '../../../types/certificate';
 import { defaultFilters, type CertificateFilters } from '../filters';
+import { certificateStatuses } from '../../../types/certificate';
 
 import styles from './RequestsFilters.module.css';
 
@@ -9,13 +9,6 @@ interface RequestsFiltersProps {
   filters: CertificateFilters;
   onChange: (filters: CertificateFilters) => void;
 }
-
-const statuses: CertificateStatus[] = [
-  'New',
-  'Pending',
-  'Under Review',
-  'Done',
-];
 
 export function RequestsFilters({
   filters,
@@ -76,7 +69,7 @@ export function RequestsFilters({
       >
         <MenuItem value="">All statuses</MenuItem>
 
-        {statuses.map((status) => (
+        {certificateStatuses.map((status) => (
           <MenuItem key={status} value={status}>
             {status}
           </MenuItem>

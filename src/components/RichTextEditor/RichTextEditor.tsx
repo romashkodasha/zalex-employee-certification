@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useId, useImperativeHandle, type Ref } from 'react';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 
@@ -14,9 +14,11 @@ import StrikethroughSIcon from '@mui/icons-material/StrikethroughS';
 import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
 
+import { getPlainText } from '../../utils/html';
 import styles from './RichTextEditor.module.css';
 
 interface RichTextEditorProps {
+  ref?: Ref<{ focus: () => void }>;
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
@@ -26,6 +28,7 @@ interface RichTextEditorProps {
 }
 
 export function RichTextEditor({
+  ref,
   value,
   onChange,
   onBlur,
@@ -33,6 +36,7 @@ export function RichTextEditor({
   helperText,
   disabled = false,
 }: RichTextEditorProps) {
+  const helperId = useId();
   const editor = useEditor({
     extensions: [StarterKit],
     content: value,
@@ -44,6 +48,8 @@ export function RichTextEditor({
         'aria-label': 'Purpose',
         'aria-multiline': 'true',
         'aria-required': 'true',
+        'aria-invalid': String(error),
+        'aria-describedby': helperId,
       },
     },
 
@@ -54,6 +60,12 @@ export function RichTextEditor({
     onBlur: () => onBlur?.(),
   });
 
+  useImperativeHandle(ref, () => ({
+    focus() {
+      editor?.commands.focus();
+    },
+  }), [editor]);
+
   const editorState = useEditorState({
     editor,
     selector: ({ editor }) => ({
@@ -62,7 +74,6 @@ export function RichTextEditor({
       isStrike: editor?.isActive('strike') ?? false,
       isBulletList: editor?.isActive('bulletList') ?? false,
       isOrderedList: editor?.isActive('orderedList') ?? false,
-      characterCount: editor?.getText().trim().length ?? 0,
     }),
   });
 
@@ -79,10 +90,12 @@ export function RichTextEditor({
   }, [editor, value]);
 
   useEffect(() => {
-    editor?.setEditable(!disabled);
+    editor?.setEditable(!disabled, false);
   }, [editor, disabled]);
 
   if (!editor) return null;
+
+  const characterCount = getPlainText(value).length;
 
   const toolbarItems = [
     {
@@ -155,12 +168,12 @@ export function RichTextEditor({
       </div>
 
       <div className={styles.helper}>
-        <FormHelperText error={error}>
+        <FormHelperText id={helperId} error={error}>
           {helperText ?? 'Minimum 50 characters'}
         </FormHelperText>
 
         <FormHelperText>
-          {editorState?.characterCount ?? 0} characters
+          {characterCount} characters
         </FormHelperText>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type SubmitErrorHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert, Button, Paper, TextField, Typography } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -20,12 +20,14 @@ export function CertificateForm() {
     register,
     control,
     handleSubmit,
+    setFocus,
     reset,
     formState: { errors },
   } = useForm<CertificateFormValues>({
     resolver: zodResolver(certificateSchema),
     defaultValues: certificateFormDefaults,
     mode: "onChange",
+    shouldFocusError: false,
   });
 
   const mutation = useCreateCertificate();
@@ -40,6 +42,13 @@ export function CertificateForm() {
         onSuccess: () => reset(),
       },
     );
+  };
+
+  const onInvalid: SubmitErrorHandler<CertificateFormValues> = (fieldErrors) => {
+    // Focus the first invalid field in visual order.
+    const fields = ["address_to", "purpose", "issued_on", "employee_id"] as const;
+    const firstInvalid = fields.find((name) => fieldErrors[name]);
+    if (firstInvalid) setFocus(firstInvalid);
   };
 
   const handleReset = () => {
@@ -59,7 +68,7 @@ export function CertificateForm() {
 
       <form
         className={styles.form}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
         noValidate
       >
         <fieldset className={styles.fields} disabled={mutation.isPending}>
@@ -79,6 +88,7 @@ export function CertificateForm() {
             control={control}
             render={({ field, fieldState }) => (
               <RichTextEditor
+                ref={field.ref}
                 value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
