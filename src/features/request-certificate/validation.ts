@@ -1,6 +1,9 @@
 import { z } from "zod";
 import dayjs from "dayjs";
 import { getPlainText } from "../../utils/html";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+
+dayjs.extend(customParseFormat);
 
 export const certificateSchema = z.object({
   address_to: z
@@ -21,12 +24,12 @@ export const certificateSchema = z.object({
 
   issued_on: z
     .string()
-    .min(1, "Issue date is required.")
+    .min(1, "Issued on is required")
     .refine((value) => {
-      const date = dayjs(value);
+      const date = dayjs(value, "YYYY-MM-DD", true);
 
       return date.isValid() && date.isAfter(dayjs(), "day");
-    }, "Issue date must be in the future."),
+    }, "Issued on must be a valid future date"),
 
   employee_id: z
     .string()
