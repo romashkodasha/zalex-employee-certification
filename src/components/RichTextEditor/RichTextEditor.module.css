@@ -1,0 +1,67 @@
+.label {
+  margin-bottom: 8px;
+}
+
+.container {
+  border: 1px solid rgb(0 0 0 / 23%);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--mui-palette-background-paper);
+}
+
+.container:focus-within {
+  outline: 1px solid var(--mui-palette-primary-main);
+  border-color: var(--mui-palette-primary-main);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--mui-palette-divider);
+  background-color: var(--mui-palette-background-default);
+}
+
+.active {
+  background-color: rgb(37 99 235 / 10%);
+}
+
+.editor :global(.tiptap) {
+  min-height: 120px;
+  padding: 12px 14px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.editor :global(.tiptap p) {
+  margin: 0 0 8px;
+}
+
+.editor :global(.tiptap p:last-child) {
+  margin-bottom: 0;
+}
+
+.editor :global(.tiptap ul),
+.editor :global(.tiptap ol) {
+  padding-left: 24px;
+}
+
+.helper {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.error,
+.error:focus-within {
+  border-color: var(--mui-palette-error-main);
+}
+
+.error:focus-within {
+  outline-color: var(--mui-palette-error-main);
+}
+
+.disabled {
+  opacity: 0.6;
+}

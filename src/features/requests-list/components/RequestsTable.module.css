@@ -1,0 +1,23 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 300px;
+  max-height: 650px;
+  margin-top: 24px;
+}
+
+.container :global(.MuiDataGrid-root) {
+  border: none;
+  border-top: 1px solid var(--mui-palette-divider);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.container :global(.MuiDataGrid-columnHeaders) {
+  background-color: var(--mui-palette-background-default);
+}
+
+.container :global(.MuiDataGrid-columnHeaderTitle) {
+  font-weight: 600;
+}
