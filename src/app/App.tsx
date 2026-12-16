@@ -1,8 +1,19 @@
+import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '../components/AppLayout/AppLayout';
-import { RequestCertificatePage } from '../pages/RequestCertificatePage';
-import { RequestsListPage } from '../pages/RequestsListPage/RequestsListPage';
+
+const RequestCertificatePage = lazy(() =>
+  import('../pages/RequestCertificatePage').then(({ RequestCertificatePage }) => ({
+    default: RequestCertificatePage,
+  })),
+);
+
+const RequestsListPage = lazy(() =>
+  import('../pages/RequestsListPage/RequestsListPage').then(({ RequestsListPage }) => ({
+    default: RequestsListPage,
+  })),
+);
 
 export default function App() {
   return (

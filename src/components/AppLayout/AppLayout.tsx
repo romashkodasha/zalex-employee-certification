@@ -1,5 +1,6 @@
+import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Typography } from '@mui/material';
+import { LinearProgress, Typography } from '@mui/material';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FormatListBulletedOutlinedIcon from '@mui/icons-material/FormatListBulletedOutlined';
 
@@ -69,7 +70,9 @@ export function AppLayout() {
         </header>
 
         <main className={styles.content}>
-          <Outlet />
+          <Suspense fallback={<LinearProgress aria-label="Loading page" />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
